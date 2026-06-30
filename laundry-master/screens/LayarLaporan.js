@@ -64,6 +64,10 @@ export default function LayarLaporan({ navigation }) {
   const periodKg = filteredDoneOrders.reduce((sum, o) => sum + (Number(o.weight) || 0), 0);
   const doneCount = filteredDoneOrders.length;
 
+  const activeOrders = useMemo(() => orders.filter((o) => !o.isDone), [orders]);
+  const activeRevenue = activeOrders.reduce((sum, o) => sum + (Number(o.totalPrice) || 0), 0);
+  const activeCount = activeOrders.length;
+
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
       <ScrollView contentContainerStyle={styles.container}>
@@ -97,7 +101,12 @@ export default function LayarLaporan({ navigation }) {
           <KartuStat label="Pesanan Selesai" value={`${doneCount}`} bordered />
         </View>
         <View style={styles.gridRow}>
-          <KartuStat label="Total Kg" value={`${periodKg} kg`} bordered />
+          <KartuStat label="Pemasukan Tertunda" value={formatRupiah(activeRevenue)} bordered />
+          <View style={styles.gap} />
+          <KartuStat label="Pesanan Aktif" value={`${activeCount}`} bordered />
+        </View>
+        <View style={styles.gridRow}>
+          <KartuStat label="Total Kg (Selesai)" value={`${periodKg} kg`} bordered />
           <View style={styles.gap} />
           <KartuStat label="Semua Pesanan" value={`${orders.length}`} bordered />
         </View>
@@ -115,10 +124,10 @@ export default function LayarLaporan({ navigation }) {
             >
               <View style={styles.historyRow}>
                 <Teks style={styles.customerName}>{order.customerName}</Teks>
-                <Teks style={styles.price}>{formatRupiah(order.total)}</Teks>
+                <Teks style={styles.price}>{formatRupiah(order.totalPrice)}</Teks>
               </View>
               <Teks style={styles.metaText}>
-                {order.service} - {order.weight} kg
+                {order.serviceName} - {order.weight} kg
               </Teks>
               <Teks style={styles.metaText}>Selesai: {formatDate(order.completedAt)}</Teks>
             </Pressable>

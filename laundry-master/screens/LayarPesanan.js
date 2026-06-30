@@ -21,7 +21,6 @@ export default function LayarPesanan({ navigation }) {
   const completedOrders = filteredOrders.filter((order) => order.isDone);
 
   const handleDeleteOrder = (order) => {
-    if (order.isDone) return;
     Alert.alert('Hapus Pesanan', `Yakin ingin hapus pesanan ${order.customerName}?`, [
       { text: 'Batal', style: 'cancel' },
       { text: 'Hapus', style: 'destructive', onPress: () => deleteOrder(order.id) },
@@ -69,7 +68,8 @@ export default function LayarPesanan({ navigation }) {
               key={item.id}
               order={item}
               checked
-              disablePress
+              onPress={() => toggleOrderDone(item.id)}
+              onDelete={() => handleDeleteOrder(item)}
             />
           ))
         )}

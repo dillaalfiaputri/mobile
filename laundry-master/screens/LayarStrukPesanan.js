@@ -58,7 +58,7 @@ export default function LayarStrukPesanan({ navigation, route }) {
   }
 
   const weight = Number(order.weight) || 0;
-  const totalPrice = Number(order.total) || 0;
+  const totalPrice = Number(order.totalPrice) || 0;
   const pricePerKg = weight > 0 ? Math.round(totalPrice / weight) : 0;
   const statusText = order.isDone ? 'Selesai' : 'Belum Selesai';
 
@@ -96,7 +96,7 @@ export default function LayarStrukPesanan({ navigation, route }) {
 
             <View style={styles.dashed} />
 
-            <ReceiptRow label="Layanan" value={order.service} />
+            <ReceiptRow label="Layanan" value={order.serviceName} />
             <ReceiptRow label="Berat" value={`${weight} kg`} />
             <ReceiptRow label="Harga / Kg" value={formatRupiah(pricePerKg)} />
 

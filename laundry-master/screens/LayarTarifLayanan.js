@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Teks from '../components/Teks';
 import KolomInput from '../components/KolomInput';
@@ -19,6 +19,7 @@ export default function LayarTarifLayanan() {
       lengkap: Number(fullRate) || 0,
     };
     setRates(next);
+    Alert.alert('Berhasil', 'Perubahan tarif berhasil disimpan!');
   };
 
   return (

@@ -47,15 +47,23 @@ const addOrder = useCallback(async (order) => {
 
 await db.runAsync(
   `INSERT INTO orders 
-  (id, customerName, service, weight, total, isDone)
-  VALUES (?, ?, ?, ?, ?, ?)`,
+  (id, customerName, phone, serviceId, serviceName, weight, totalPrice, receivedDate, receivedAt, estimatedDate, estimatedAt, createdAt, isDone, completedAt)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   [
     order.id,
     order.customerName,
-    order.service,
+    order.phone,
+    order.serviceId,
+    order.serviceName,
     order.weight,
-    order.total,
+    order.totalPrice,
+    order.receivedDate,
+    order.receivedAt,
+    order.estimatedDate,
+    order.estimatedAt,
+    order.createdAt,
     order.isDone ? 1 : 0,
+    order.completedAt,
   ]
 );
 
@@ -67,10 +75,17 @@ await db.runAsync(
 const toggleOrderDone = useCallback(async (orderId) => {
 
   const db = getDB();
+  
+  const dataOrder = await db.getAllAsync('SELECT isDone FROM orders WHERE id = ?', [orderId]);
+  if (dataOrder.length === 0) return;
+  
+  const currentIsDone = dataOrder[0].isDone;
+  const nextIsDone = currentIsDone ? 0 : 1;
+  const nextCompletedAt = nextIsDone ? Date.now() : null;
 
   await db.runAsync(
-    'UPDATE orders SET isDone = 1 WHERE id = ?',
-    [orderId]
+    'UPDATE orders SET isDone = ?, completedAt = ? WHERE id = ?',
+    [nextIsDone, nextCompletedAt, orderId]
   );
 
   const data = await db.getAllAsync(
@@ -87,13 +102,20 @@ const updateOrder = useCallback(async (orderId, nextOrderFields) => {
 
   await db.runAsync(
     `UPDATE orders
-    SET customerName=?, service=?, weight=?, total=?
+    SET customerName=?, phone=?, serviceId=?, serviceName=?, weight=?, totalPrice=?, receivedDate=?, receivedAt=?, estimatedDate=?, estimatedAt=?, createdAt=?
     WHERE id=?`,
     [
       nextOrderFields.customerName,
-      nextOrderFields.service,
+      nextOrderFields.phone,
+      nextOrderFields.serviceId,
+      nextOrderFields.serviceName,
       nextOrderFields.weight,
-      nextOrderFields.total,
+      nextOrderFields.totalPrice,
+      nextOrderFields.receivedDate,
+      nextOrderFields.receivedAt,
+      nextOrderFields.estimatedDate,
+      nextOrderFields.estimatedAt,
+      nextOrderFields.createdAt,
       orderId
     ]
   );

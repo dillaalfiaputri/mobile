@@ -29,13 +29,13 @@ export default function OrderCard({
         <View style={styles.details}>
           <Teks style={[styles.name, checked && styles.checkedName]}>{order.customerName}</Teks>
           <Teks style={styles.meta}>
-            {order.service} - {order.weight} kg
+            {order.serviceName} - {order.weight} kg
           </Teks>
           <Teks style={styles.meta}>
             {order.id} - {order.receivedDate}
           </Teks>
         </View>
-        <Teks style={styles.price}>{formatRupiah(order.total)}</Teks>
+        <Teks style={styles.price}>{formatRupiah(order.totalPrice)}</Teks>
       </View>
       {(onEdit || onDelete) && (
         <View style={styles.actionsRow}>

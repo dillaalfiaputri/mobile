@@ -6,13 +6,22 @@ export const initDB = async () => {
   db = await SQLite.openDatabaseAsync("uts.db");
 
   await db.execAsync(`
-    CREATE TABLE IF NOT EXISTS orders (
+    DROP TABLE IF EXISTS orders;
+    CREATE TABLE orders (
       id TEXT PRIMARY KEY NOT NULL,
       customerName TEXT,
-      service TEXT,
+      phone TEXT,
+      serviceId TEXT,
+      serviceName TEXT,
       weight REAL,
-      total INTEGER,
-      isDone INTEGER
+      totalPrice INTEGER,
+      receivedDate TEXT,
+      receivedAt INTEGER,
+      estimatedDate TEXT,
+      estimatedAt INTEGER,
+      createdAt INTEGER,
+      isDone INTEGER,
+      completedAt INTEGER
     );
   `);
 

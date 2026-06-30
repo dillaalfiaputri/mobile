@@ -24,7 +24,7 @@ export default function LayarBeranda({ navigation }) {
     if (!order.isDone || !order.completedAt) return sum;
     const completedDate = new Date(order.completedAt);
     if (!isSameDay(completedDate, new Date())) return sum;
-    return sum + (Number(order.total) || 0);
+    return sum + (Number(order.totalPrice) || 0);
   }, 0);
 
   return (
@@ -71,10 +71,17 @@ export default function LayarBeranda({ navigation }) {
                 onPress={() => navigation.navigate('OrderDetail', { order: item })}
               >
                 <View style={styles.orderTextWrap}>
-                  <Teks style={styles.orderName}>{item.customerName}</Teks>
-                  <Teks style={styles.orderService}>{item.service}</Teks>
+                  <View style={styles.nameRow}>
+                    <Teks style={styles.orderName}>{item.customerName}</Teks>
+                    {item.isDone ? (
+                      <View style={styles.badgeDone}>
+                        <Teks style={styles.badgeDoneText}>Selesai</Teks>
+                      </View>
+                    ) : null}
+                  </View>
+                  <Teks style={styles.orderService}>{item.serviceName}</Teks>
                 </View>
-                <Teks style={styles.orderPrice}>{formatRupiah(item.total)}</Teks>
+                <Teks style={styles.orderPrice}>{formatRupiah(item.totalPrice)}</Teks>
               </Pressable>
             )}
             contentContainerStyle={styles.listContent}
@@ -150,6 +157,23 @@ const styles = StyleSheet.create({
   orderName: {
     fontFamily: 'Inter_600SemiBold',
     marginBottom: 1,
+  },
+  nameRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 1,
+  },
+  badgeDone: {
+    backgroundColor: '#DEF7EC',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+    marginLeft: 8,
+  },
+  badgeDoneText: {
+    color: '#03543F',
+    fontSize: 10,
+    fontFamily: 'Inter_600SemiBold',
   },
   orderService: {
     color: colors.textSecondary,
